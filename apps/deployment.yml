@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guest-book-ui
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: guest-book-ui
+  template:
+    metadata: 
+      labels:
+        app: guest-book-ui
+    spec:
+      containers:
+      - name: guest-book-ui
+        image: gcr.io/google-samples/gb-frontend:v5
+        ports:
+        - containerPort: 80
